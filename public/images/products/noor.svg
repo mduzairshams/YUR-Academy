@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="165 170 670 670" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+
+    <linearGradient id="obsidianFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#222224" />
+      <stop offset="45%" stop-color="#141416" />
+      <stop offset="100%" stop-color="#09090B" />
+    </linearGradient>
+
+    <linearGradient id="obsidianBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#45454A" />
+      <stop offset="40%" stop-color="#1D1D20" />
+      <stop offset="100%" stop-color="#050506" />
+    </linearGradient>
+
+    <linearGradient id="goldRibbon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8862D" />
+      <stop offset="28%" stop-color="#F5D77F" />
+      <stop offset="52%" stop-color="#FFF2B2" />
+      <stop offset="78%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#9E7120" />
+    </linearGradient>
+
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="165" y="170" width="670" height="670" rx="140" fill="url(#bgWhite)" />
+
+  <g id="noor-logo-mark" transform="translate(0, 51)">
+    <path d="M 250 676
+         L 250 222
+         C 250 208.745 260.745 198 274 198
+         L 354 198
+         C 369 198 383 205 392 217
+         L 626 510
+         L 626 222
+         C 626 208.745 636.745 198 650 198
+         L 726 198
+         C 739.255 198 750 208.745 750 222
+         L 750 676
+         C 750 689.255 739.255 700 726 700
+         L 646 700
+         C 631 700 617 693 608 681
+         L 374 388
+         L 374 676
+         C 374 689.255 363.255 700 350 700
+         L 274 700
+         C 260.745 700 250 689.255 250 676 Z" fill="url(#obsidianFill)" stroke="url(#obsidianBevel)" stroke-width="3" />
+
+    <path d="M 258 674
+         L 258 224
+         C 258 214 266 206 276 206
+         L 352 206
+         C 365 206 377 212 385 223
+         L 634 535
+         L 634 224
+         C 634 214 642 206 652 206
+         L 724 206
+         C 734 206 742 214 742 224
+         L 742 674
+         C 742 684 734 692 724 692
+         L 648 692
+         C 635 692 623 686 615 675
+         L 366 363
+         L 366 674
+         C 366 684 358 692 348 692
+         L 276 692
+         C 266 692 258 684 258 674 Z" fill="none" stroke="#2E2E32" stroke-width="1.5" opacity="0.7" />
+
+    <path d="M 312 700
+         L 312 286
+         C 312 256 348 245 366 268
+         L 634 614
+         C 652 637 688 626 688 596
+         L 688 198" fill="none" stroke="#040405" stroke-width="19" stroke-linecap="butt" stroke-linejoin="round" />
+
+    <path id="noor-gold-strip" d="M 312 700
+         L 312 286
+         C 312 256 348 245 366 268
+         L 634 614
+         C 652 637 688 626 688 596
+         L 688 198" fill="none" stroke="url(#goldRibbon)" stroke-width="13" stroke-linecap="butt" stroke-linejoin="round" filter="url(#goldGlow)" />
+
+    <path d="M 312 700
+         L 312 286
+         C 312 256 348 245 366 268
+         L 634 614
+         C 652 637 688 626 688 596
+         L 688 198" fill="none" stroke="#FFFBEB" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" opacity="0.85" />
+  </g>
+</svg>
