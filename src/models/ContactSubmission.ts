@@ -7,6 +7,14 @@ const ContactSubmissionSchema = new Schema(
     phoneNumber: { type: String, required: true, trim: true },
     subject: { type: String, required: true, trim: true },
     message: { type: String, required: true, trim: true },
+    status: {
+      type: String,
+      enum: ["New", "Reviewed", "Resolved"],
+      default: "New",
+      required: true,
+    },
+    adminNotes: { type: String, default: "", trim: true },
+    notificationEmailSentAt: { type: Date, default: null },
     submittedAt: { type: Date, default: Date.now, immutable: true },
   },
   {

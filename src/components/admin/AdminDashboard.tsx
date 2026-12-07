@@ -15,6 +15,7 @@ import {
   LayoutDashboard,
   Loader2,
   LogOut,
+  Mail,
   Menu,
   Search,
   Settings,
@@ -27,9 +28,15 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import type { AuthenticatedAdmin } from "@/lib/admin-auth";
+import { ContactMessagesPanel } from "@/components/admin/ContactMessagesPanel";
 
 type ApplicationStatus = "New" | "Under Review" | "Accepted" | "Rejected";
-type SidebarTab = "overview" | "applications" | "archived" | "settings";
+type SidebarTab =
+  | "overview"
+  | "applications"
+  | "archived"
+  | "contacts"
+  | "settings";
 
 interface ApplicationRecord {
   _id: string;
@@ -177,6 +184,8 @@ export function AdminDashboard({ admin }: { admin: AuthenticatedAdmin }) {
     isError: boolean;
   }>({ sending: false, message: null, isError: false });
 
+  const [initialContactId, setInitialContactId] = useState<string | null>(null);
+
   const isArchivedView = activeTab === "archived";
 
   const fetchApplications = useCallback(async () => {
@@ -242,14 +251,22 @@ export function AdminDashboard({ admin }: { admin: AuthenticatedAdmin }) {
   ]);
 
   useEffect(() => {
-    if (activeTab !== "settings") {
+    if (activeTab !== "settings" && activeTab !== "contacts") {
       fetchApplications();
     }
   }, [activeTab, fetchApplications]);
 
-  // Support deep-linking from notification email (?applicationId=...)
+  // Support deep-linking from notification email (?applicationId=... or ?tab=contacts&contactId=...)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get("tab");
+    const contactId = params.get("contactId");
+    if (tabParam === "contacts") {
+      setActiveTab("contacts");
+      if (contactId) setInitialContactId(contactId);
+      return;
+    }
+
     const appId = params.get("applicationId");
     if (!appId) return;
 
@@ -376,6 +393,7 @@ export function AdminDashboard({ admin }: { admin: AuthenticatedAdmin }) {
       icon: Archive,
       badge: stats.archivedCount,
     },
+    { id: "contacts", label: "Contact Messages", icon: Mail },
     { id: "settings", label: "Settings", icon: Settings },
   ];
 
@@ -906,6 +924,11 @@ export function AdminDashboard({ admin }: { admin: AuthenticatedAdmin }) {
                 </div>
               </div>
             </div>
+          )}
+
+          {/* CONTACT MESSAGES TAB */}
+          {activeTab === "contacts" && (
+            <ContactMessagesPanel initialContactId={initialContactId} />
           )}
 
           {/* SETTINGS TAB */}

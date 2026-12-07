@@ -45,7 +45,7 @@ export default function HomePage() {
 
         {/* About YUR Academy */}
         <section className="border-b border-white/10 bg-transparent">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
             <Reveal>
               <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
                 <div className="lg:col-span-5">
@@ -72,7 +72,7 @@ export default function HomePage() {
 
         {/* Learning Approach — Editorial numbered layout (no generic cards) */}
         <section className="border-b border-white/10 bg-transparent">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
             <Reveal>
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-widest text-[#C4B5FD]">
@@ -83,7 +83,7 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {learningPrinciples.map((item) => (
                   <div
                     key={item.step}
@@ -107,7 +107,7 @@ export default function HomePage() {
 
         {/* Featured Course */}
         <section className="border-b border-white/10 bg-transparent">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
             <Reveal>
               <div className="overflow-hidden rounded-2xl border border-white/25 bg-white/[0.07] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.22)] backdrop-blur-xl">
                 <div className="grid lg:grid-cols-12">
@@ -163,7 +163,7 @@ export default function HomePage() {
 
         {/* Closing CTA */}
         <section className="bg-transparent">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
             <Reveal>
               <div className="flex flex-col items-start justify-between gap-6 border-l-4 border-[#C4B5FD] pl-6 sm:flex-row sm:items-center">
                 <div>

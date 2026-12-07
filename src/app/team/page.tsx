@@ -53,9 +53,6 @@ export default function TeamPage() {
                           <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1F3A]">
                             <User className="h-5 w-5" />
                           </div>
-                          <span className="text-[11px] font-medium text-slate-500">
-                            Photo
-                          </span>
                         </div>
                       )}
                     </div>

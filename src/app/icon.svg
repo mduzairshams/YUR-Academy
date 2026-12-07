@@ -1,0 +1,6 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YUR Academy Logo">
+  <rect width="40" height="40" rx="10" fill="#0B1F3A"/>
+  <path d="M11 12L20 22.5L29 12" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 22.5V30" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round"/>
+  <circle cx="29" cy="12" r="2.5" fill="#7C3AED"/>
+</svg>

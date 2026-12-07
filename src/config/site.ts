@@ -19,15 +19,9 @@ export const siteConfig = {
       { display: "+91 8688852742", raw: "+918688852742", whatsapp: "918688852742" },
       { display: "+91 63024 19470", raw: "+916302419470", whatsapp: "916302419470" },
     ],
-    // Editable placeholders — update with official details when ready
-    emailPlaceholder: "admissions@yuracademy.example (Editable placeholder)",
-    websitePlaceholder: "https://yuracademy.example (Editable placeholder)",
-    locationPlaceholder: "Online / India (Editable placeholder)",
-    socialLinks: [
-      { label: "LinkedIn", href: "", placeholder: "Add LinkedIn URL" },
-      { label: "Instagram", href: "", placeholder: "Add Instagram URL" },
-      { label: "YouTube", href: "", placeholder: "Add YouTube URL" },
-    ],
+    email: "yurlibrary@gmail.com",
+    website: "https://yur-academy.vercel.app/",
+    location: "Online / India",
   },
   navLinks: [
     { label: "Home", href: "/" },

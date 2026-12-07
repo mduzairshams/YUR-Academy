@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function Footer() {
@@ -99,30 +99,15 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-            </ul>
-
-            <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Social Channels
-            </h3>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-300">
-              {siteConfig.contact.socialLinks.map((social) =>
-                social.href ? (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline decoration-slate-500 underline-offset-4 transition-colors hover:text-white"
-                    >
-                      {social.label}
-                    </a>
-                  </li>
-                ) : (
-                  <li key={social.label} className="text-slate-400">
-                    {social.label} (Placeholder)
-                  </li>
-                )
-              )}
+              <li>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="inline-flex items-center gap-2 text-slate-200 transition-colors hover:text-white"
+                >
+                  <Mail className="h-4 w-4 text-[#C4B5FD]" />
+                  <span>{siteConfig.contact.email}</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>

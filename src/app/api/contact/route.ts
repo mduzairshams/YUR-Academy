@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { contactSchema, normalizeIndianMobile } from "@/lib/validation";
 import { checkRateLimit, sanitizeText } from "@/lib/security";
 import { connectToDatabase, isMongoConfigured } from "@/lib/mongodb";
+import { sendContactNotificationEmail } from "@/lib/email";
 import { ContactSubmissionModel } from "@/models/ContactSubmission";
 
 export async function POST(request: NextRequest) {
@@ -68,14 +69,51 @@ export async function POST(request: NextRequest) {
 
     await connectToDatabase();
 
-    await ContactSubmissionModel.create({
+    const submittedAt = new Date();
+    const created = await ContactSubmissionModel.create({
       fullName: sanitizeText(parsed.data.fullName),
       email: sanitizeText(parsed.data.email).toLowerCase(),
       phoneNumber: normalizeIndianMobile(parsed.data.phoneNumber),
       subject: sanitizeText(parsed.data.subject),
       message: sanitizeText(parsed.data.message),
-      submittedAt: new Date(),
+      submittedAt,
     });
+
+    try {
+      const claim = await ContactSubmissionModel.findOneAndUpdate(
+        { _id: created._id, notificationEmailSentAt: null },
+        { $set: { notificationEmailSentAt: new Date() } },
+        { new: true }
+      );
+
+      if (claim) {
+        const emailResult = await sendContactNotificationEmail({
+          contactId: String(created._id),
+          fullName: created.fullName,
+          email: created.email,
+          phoneNumber: created.phoneNumber,
+          subject: created.subject,
+          message: created.message,
+          submittedAt,
+        });
+
+        if (!emailResult.ok) {
+          console.error(
+            "Contact notification email failed (message still saved):",
+            emailResult.error
+          );
+          await ContactSubmissionModel.updateOne(
+            { _id: created._id },
+            { $set: { notificationEmailSentAt: null } }
+          );
+        }
+      }
+    } catch (emailErr) {
+      console.error(
+        "Contact notification email error (message still saved):",
+        emailErr
+      );
+    }
 
     return NextResponse.json(
       {

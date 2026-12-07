@@ -75,71 +75,54 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Editable Placeholders */}
+            {/* Official Contact Details */}
             <div className="space-y-4 border-t border-slate-200 pt-6">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Additional Details (Editable Placeholders)
+                Official Details
               </h3>
               <dl className="space-y-3 text-sm">
                 <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9]" />
                   <div>
                     <dt className="font-medium text-[#0B1F3A]">
                       Official Email Address
                     </dt>
-                    <dd className="text-slate-600">
-                      {siteConfig.contact.emailPlaceholder}
+                    <dd>
+                      <a
+                        href={`mailto:${siteConfig.contact.email}`}
+                        className="text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-[#6D28D9]"
+                      >
+                        {siteConfig.contact.email}
+                      </a>
                     </dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9]" />
                   <div>
-                    <dt className="font-medium text-[#0B1F3A]">Website URL</dt>
-                    <dd className="text-slate-600">
-                      {siteConfig.contact.websitePlaceholder}
+                    <dt className="font-medium text-[#0B1F3A]">Website</dt>
+                    <dd>
+                      <a
+                        href={siteConfig.contact.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-[#6D28D9]"
+                      >
+                        {siteConfig.contact.website}
+                      </a>
                     </dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9]" />
                   <div>
                     <dt className="font-medium text-[#0B1F3A]">Location</dt>
                     <dd className="text-slate-600">
-                      {siteConfig.contact.locationPlaceholder}
+                      {siteConfig.contact.location}
                     </dd>
                   </div>
                 </div>
               </dl>
-
-              <div className="pt-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  Social Media Links
-                </p>
-                <ul className="mt-2 space-y-1 text-sm text-slate-600">
-                  {siteConfig.contact.socialLinks.map((social) => (
-                    <li key={social.label}>
-                      {social.href ? (
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-medium text-[#0B1F3A] underline underline-offset-4 hover:text-[#6D28D9]"
-                        >
-                          {social.label}
-                        </a>
-                      ) : (
-                        <span>
-                          {social.label}:{" "}
-                          <span className="text-slate-400">
-                            {social.placeholder}
-                          </span>
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </div>
 
